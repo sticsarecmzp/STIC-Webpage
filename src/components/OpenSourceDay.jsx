@@ -10,6 +10,40 @@ const SLIDE_IMAGES = Array.from({ length: 14 }, (_, i) => {
   };
 });
 
+const SPEAKERS_AND_GUESTS = [
+  "Ankit Kumar Verma",
+  "T Ebenezer Rao",
+  "Abhinisht Singh",
+  "Vaishnavi Mishra",
+  "Shweta Mishra",
+  "Aryan Dubey",
+  "Anshuman Rai",
+  "Mahin Farooqui",
+  "Animesh Pathak",
+];
+
+const SUPPORTING_COMMUNITIES = [
+  "GDG Prayagraj [official]",
+  "TFUG Prayagraj [ML Prayagraj]",
+  "Wikiclub Tech India (Part of OKI-IIITH) Samrat Ashok Rajkiya Engineering College Mirzapur",
+  "Events",
+];
+
+const CORE_ORGANIZING_TEAM = [
+  "Pawan Kumar Yadav",
+  "Aditi Yadav",
+  "Ayush Mishra",
+  "Sidhant Maurya",
+  "Shital Kushwaha",
+  "Khushi Umrao",
+];
+
+const ADDITIONAL_TEAM_MEMBERS = [
+  "Anjesh Udit",
+  "Harshita Mishra",
+  "Om Prakash Kumar",
+];
+
 export default function OpenSourceDay() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -130,16 +164,36 @@ export default function OpenSourceDay() {
       {/* Speakers, Director & Faculty, Organizing Team */}
       <div className="osd-grid">
         <div className="osd-box">
-          <h3>Guest Speakers</h3>
-          <p>[Guest Speaker Names & Topics]</p>
+          <h3>Speakers & Guests</h3>
+          <p>{SPEAKERS_AND_GUESTS.join(", ")}</p>
         </div>
+
         <div className="osd-box">
           <h3>Director & Faculty</h3>
-          <p>[Director Name, Faculty Coordinator(s) & Department Details]</p>
+          <p>
+            <strong>Director:</strong> Prof. K. S. Verma
+          </p>
+          <p>
+            <strong>Faculty Coordinator:</strong> Dr. Amit Kumar Tiwari
+          </p>
+          <p>
+            <strong>Faculty Mentors:</strong> Dr. Abhinav Gupta, Dr. Prince
+            Rajpoot
+          </p>
         </div>
+
         <div className="osd-box">
-          <h3>Organizing Team</h3>
-          <p>[Student Leads, Coordinators & Volunteers]</p>
+          <h3>Organising Team & Volunteers</h3>
+          <p>
+            <strong>Core Team:</strong> {CORE_ORGANIZING_TEAM.join(", ")}
+          </p>
+          <p>
+            <strong>Team Members:</strong> {ADDITIONAL_TEAM_MEMBERS.join(", ")}
+          </p>
+          <p>
+            <strong>Supporting Communities:</strong>{" "}
+            {SUPPORTING_COMMUNITIES.join(", ")}
+          </p>
         </div>
       </div>
 
