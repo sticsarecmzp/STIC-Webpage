@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 
 import Navbar from './components/Navbar';
@@ -6,6 +5,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Workflow from './components/Workflow';
 import FocusAreas from './components/FocusAreas';
+import OpenSourceDay from './components/OpenSourceDay';
 import NoticeBoard from './components/NoticeBoard';
 import Leadership from './components/Leadership';
 import Contact from './components/Contact';
@@ -14,7 +14,6 @@ import NotFound from './components/NotFound';
 import RegistrationForm from './components/RegistrationForm';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import BackToTop from './components/BackToTop';
-import OpenSourceDay from "./components/OpenSourceDay";
 
 import { useScrollReveal } from './hooks/useScrollReveal';
 
@@ -149,6 +148,7 @@ export default function App() {
             <About />
             <Workflow />
             <FocusAreas />
+            <OpenSourceDay />
             <NoticeBoard />
             <Leadership />
             <Contact />
