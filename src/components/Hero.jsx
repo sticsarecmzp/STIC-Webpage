@@ -3,8 +3,6 @@ import { ArrowDown, Bell, Mail, UserPlus, Calendar, MapPin, ArrowRight } from 'l
 import { WhatsAppIcon } from './Icons';
 import { COMMUNITY_INFO, COMMUNITY_STATS, NOTICES_AND_EVENTS } from '../data/communityData';
 
-const HERO_EVENT_IMAGE = '/assets/open-source-day/event-13.jpeg';
-
 export default function Hero() {
   const upcomingEvents = NOTICES_AND_EVENTS.filter(
     (n) => n.type === 'upcoming' || Boolean(n.poster)
@@ -112,7 +110,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Featured Upcoming Event Announcement Card */}
+          {/* Right Column: Featured Upcoming Event Announcement Card (Image Removed) */}
           <div className="hero-right-showcase">
             <div className="neo-card hero-event-notice-card">
 
@@ -125,31 +123,6 @@ export default function Hero() {
                 <span className="hero-notice-badge">
                   {activeNotice.category || 'Workshop'}
                 </span>
-              </div>
-
-              {/* Event Image Showcase */}
-              <div
-                className="hero-notice-poster-box"
-                onClick={() => scrollToSection('notices')}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    scrollToSection('notices');
-                  }
-                }}
-                title="Click to view full notice and event details"
-              >
-                <img
-                  src={HERO_EVENT_IMAGE}
-                  alt={`${activeNotice.title} — event-13.jpeg`}
-                  className="hero-notice-poster-img"
-                  loading="eager"
-                />
-                <div className="hero-notice-poster-hover-tag">
-                  <span>View in Notice Board &rarr;</span>
-                </div>
               </div>
 
               {/* Event Content & Details */}
