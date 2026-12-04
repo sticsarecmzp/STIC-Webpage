@@ -5,7 +5,6 @@ import {
   Clock,
   ExternalLink,
   ArrowRight,
-  Sparkles,
   Maximize2,
   X,
   UserCheck,
@@ -292,14 +291,6 @@ export default function NoticeBoard() {
               </div>
             );
           })}
-        </div>
-
-        {/* Community Submission Box */}
-        <div className="notices-footer-note">
-          <div className="footer-note-left">
-            <Sparkles size={14} />
-            <span>Community events &amp; notices updated by STIC, SAREC Mirzapur.</span>
-          </div>
         </div>
       </div>
 
