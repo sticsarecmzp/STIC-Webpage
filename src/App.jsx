@@ -14,6 +14,7 @@ import NotFound from './components/NotFound';
 import RegistrationForm from './components/RegistrationForm';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import BackToTop from './components/BackToTop';
+import OpenSourceDay from "./components/OpenSourceDay";
 
 import { useScrollReveal } from './hooks/useScrollReveal';
 
