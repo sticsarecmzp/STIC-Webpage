@@ -5,8 +5,8 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Workflow from './components/Workflow';
 import FocusAreas from './components/FocusAreas';
-import OpenSourceDay from './components/OpenSourceDay';
 import NoticeBoard from './components/NoticeBoard';
+import OpenSourceDay from './components/OpenSourceDay';
 import Leadership from './components/Leadership';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -148,8 +148,8 @@ export default function App() {
             <About />
             <Workflow />
             <FocusAreas />
-            <OpenSourceDay />
             <NoticeBoard />
+            <OpenSourceDay />
             <Leadership />
             <Contact />
           </>
