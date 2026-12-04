@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./OpenSourceDay.css";
 
-const SLIDE_IMAGES = Array.from({ length: 14 }, (_, i) => {
+const BASE_EVENT_IMAGES = Array.from({ length: 14 }, (_, i) => {
   const num = String(i + 1).padStart(2, "0");
   return {
     src: `/assets/open-source-day/event-${num}.jpeg`,
@@ -9,6 +9,15 @@ const SLIDE_IMAGES = Array.from({ length: 14 }, (_, i) => {
     caption: `Open Source Day 2026 @ SAREC Mirzapur — Moment ${i + 1}`,
   };
 });
+
+const SLIDE_IMAGES = [
+  ...BASE_EVENT_IMAGES,
+  {
+    src: "/assets/open-source-day/event.13.jpeg",
+    alt: "Open Source Day 2026 group photo (event.13)",
+    caption: "Open Source Day 2026 @ SAREC Mirzapur — Group Moment (event.13)",
+  },
+];
 
 const SPEAKERS_AND_GUESTS = [
   "Ankit Kumar Verma",
@@ -73,7 +82,7 @@ export default function OpenSourceDay() {
   return (
     <section id="open-source-day-2026" className="osd-wrapper">
       <div className="osd-cards-row">
-        {/* Card 1: Main Event Showcase + 3s Carousel & Thumbnails */}
+        {/* Card 1: 3-Second Auto Photo Carousel + Thumbnails */}
         <article
           className="osd-event-card osd-card-featured"
           onMouseEnter={() => setIsPaused(true)}
@@ -114,13 +123,13 @@ export default function OpenSourceDay() {
           </div>
 
           <div className="osd-badge-row">
-            <span className="osd-badge osd-badge-amber">OPEN SOURCE DAY</span>
-            <span className="osd-meta-tag">Community &amp; Tech Sprint</span>
+            <span className="osd-badge osd-badge-amber">OPEN SOURCE DAY 2026</span>
+            <span className="osd-meta-tag">Auto Slide (3s)</span>
             <span className="osd-meta-right">SAREC Mirzapur</span>
           </div>
 
           <h2 className="osd-card-title">
-            Open Source Day 2026 (Collab: GDG Prayagraj, TFUG &amp; WikiClub Tech)
+            Open Source Day (Collab: WikiClub Tech &amp; GDG Prayagraj)
           </h2>
 
           <p className="osd-card-text">
@@ -132,9 +141,9 @@ export default function OpenSourceDay() {
           <div className="osd-highlight-box">
             <div className="osd-highlight-label">HIGHLIGHTS:</div>
             <p>
-              Hands-on WikiClub, Kaggle, and Women in Tech sessions, 14 curated
-              event moments, guest talks, faculty mentorship, and community
-              collaboration. Connect with us on other platforms!
+              Hands-on WikiClub, Kaggle, and Women in Tech sessions, curated
+              event moments including event.13, speakers, faculty guidance, and
+              community collaboration. Connect with us on other platforms!
             </p>
           </div>
 
@@ -144,14 +153,14 @@ export default function OpenSourceDay() {
               className="osd-btn-primary"
               onClick={() => setIsExpanded(true)}
             >
-              Open Full Gallery &#8599;
+              View Full Photo &#8599;
             </button>
             <button
               type="button"
               className="osd-btn-secondary"
               onClick={handleNext}
             >
-              Next Photo &rarr;
+              Next Slide &rarr;
             </button>
           </div>
         </article>
@@ -160,7 +169,7 @@ export default function OpenSourceDay() {
         <article className="osd-event-card">
           <div className="osd-badge-row">
             <span className="osd-badge osd-badge-teal">TRACK SESSIONS</span>
-            <span className="osd-meta-tag">3 Learning Tracks</span>
+            <span className="osd-meta-tag">3 Sessions</span>
           </div>
 
           <h3 className="osd-card-title">
@@ -237,7 +246,6 @@ export default function OpenSourceDay() {
         </article>
       </div>
 
-      {/* Expand Lightbox Modal */}
       {isExpanded && (
         <div
           className="osd-modal-backdrop"
