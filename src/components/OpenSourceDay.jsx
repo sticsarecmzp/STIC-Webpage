@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
+import "./OpenSourceDay.css";
 
 const SLIDE_IMAGES = Array.from({ length: 14 }, (_, i) => {
   const num = String(i + 1).padStart(2, "0");
   return {
     src: `/assets/open-source-day/event-${num}.jpeg`,
     alt: `Open Source Day 2026 moment ${i + 1}`,
-    caption: `Open Source Day 2026 — Glimpse ${i + 1}`,
+    caption: `Open Source Day 2026 — Moment ${i + 1}`,
   };
 });
 
@@ -27,7 +28,7 @@ export default function OpenSourceDay() {
     if (isPaused) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
-    }, 3000); // Har 3 seconds mein automatic slide
+    }, 3000);
 
     return () => clearInterval(interval);
   }, [isPaused, totalSlides]);
@@ -40,15 +41,20 @@ export default function OpenSourceDay() {
       <div className="osd-card">
         <h2>Open Source Day 2026</h2>
         <p className="osd-description">
-          Open Source Day 2026 brought together developers, students, and
-          community contributors for hands-on sessions, collaborative coding,
-          and open-source showcases.
+          This part of Open Source Day was all about exploring, learning, and
+          trying things out!
         </p>
 
         <ul className="osd-highlights">
-          <li>14+ curated photo moments from sessions, talks, and demos</li>
-          <li>Interactive tracks covering WikiClub, Kaggle, and Women in Tech</li>
-          <li>Guidance from guest speakers, faculty, and the organizing team</li>
+          <li>
+            Three valuable learning experiences, fresh ideas, and new
+            possibilities — all in one event!
+          </li>
+          <li>
+            14 photo moments from sessions, interactive talks, and community
+            activities
+          </li>
+          <li>Connect with us on other platforms...</li>
         </ul>
 
         {/* Automatic Photo Carousel (3s interval + Prev/Next) */}
@@ -99,22 +105,24 @@ export default function OpenSourceDay() {
         <div className="osd-box">
           <h3>WikiClub Session</h3>
           <p>
-            Open knowledge contributions, Wikipedia/Wikimedia workflows, and
-            community editing best practices.
+            Participants explored the idea behind WikiClub, its community,
+            opportunities, and practical ways to get involved.
           </p>
         </div>
         <div className="osd-box">
           <h3>Kaggle Session</h3>
           <p>
-            Data exploration, open datasets, notebook workflows, and practical
-            machine learning problem-solving.
+            We dived into Kaggle, discovering its features, learning how to use
+            the platform, and exploring opportunities in data science and
+            machine learning through practical demonstrations.
           </p>
         </div>
         <div className="osd-box">
           <h3>Women in Tech</h3>
           <p>
-            Highlighting women leaders, inclusive open-source participation,
-            mentorship, and career pathways.
+            An inspiring session celebrating women in technology, their
+            contributions, and the importance of building a more inclusive tech
+            community.
           </p>
         </div>
       </div>
