@@ -14,19 +14,16 @@ import {
 } from 'lucide-react';
 import { NOTICES_AND_EVENTS } from '../data/communityData';
 
-const EVENT_13_SRC = '/assets/open-source-day/event.13.jpeg';
-const EVENT_13_FALLBACK_SRC = '/assets/open-source-day/event.13';
+const EVENT_13_SRC = '/assets/open-source-day/event-13.jpeg';
+const EVENT_13_FALLBACK_SRC = '/assets/open-source-day/event-13';
 
 function isOpenSourceDayNotice(notice) {
   const combined = `${notice.id || ''} ${notice.title || ''}`.toLowerCase();
-  return combined.includes('open-source') || combined.includes('open source');
-}
-
-function getResolvedMediaSrc(notice, originalSrc) {
-  if (isOpenSourceDayNotice(notice)) {
-    return EVENT_13_SRC;
-  }
-  return originalSrc || '/assets/Poster.jpeg';
+  return (
+    combined.includes('open-source') ||
+    combined.includes('open source') ||
+    combined.includes('wikiclub')
+  );
 }
 
 export default function NoticeBoard() {
@@ -70,13 +67,17 @@ export default function NoticeBoard() {
             const rawActivePhoto = hasPhotos
               ? notice.photos[currentPhotoIdx]
               : null;
+
+            const primarySrc = isOsdNotice
+              ? EVENT_13_SRC
+              : rawActivePhoto?.url || notice.poster || '/assets/Poster.jpeg';
+
             const activePhoto = rawActivePhoto
               ? {
                   ...rawActivePhoto,
-                  url: getResolvedMediaSrc(notice, rawActivePhoto.url),
+                  url: primarySrc,
                 }
               : null;
-            const resolvedPosterSrc = getResolvedMediaSrc(notice, notice.poster);
 
             return (
               <div
@@ -94,16 +95,16 @@ export default function NoticeBoard() {
                         className="horizontal-poster-preview"
                         onClick={() =>
                           setLightboxPhoto({
-                            url: resolvedPosterSrc,
-                            alt: `${notice.title} — event.13`,
-                            caption: `${notice.title} (event.13)`,
+                            url: primarySrc,
+                            alt: `${notice.title} — event-13.jpeg`,
+                            caption: `${notice.title} (event-13.jpeg)`,
                           })
                         }
                         title="Click to view full resolution image"
                       >
                         <img
-                          src={resolvedPosterSrc}
-                          alt={`${notice.title} — event.13`}
+                          src={primarySrc}
+                          alt={`${notice.title} — event-13.jpeg`}
                           className="horizontal-poster-img"
                           loading="lazy"
                           onError={(e) => {
@@ -163,10 +164,9 @@ export default function NoticeBoard() {
                       <div className="horizontal-thumbs-track">
                         {notice.photos.map((photo, pIdx) => {
                           const isThumbSelected = currentPhotoIdx === pIdx;
-                          const thumbSrc = getResolvedMediaSrc(
-                            notice,
-                            photo.url
-                          );
+                          const thumbSrc = isOsdNotice
+                            ? EVENT_13_SRC
+                            : photo.url;
 
                           return (
                             <button
@@ -206,14 +206,14 @@ export default function NoticeBoard() {
                   ) : notice.poster ? (
                     <div className="horizontal-poster-box">
                       <a
-                        href={resolvedPosterSrc}
+                        href={primarySrc}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="horizontal-poster-preview"
                         title="Click to view full resolution poster in new tab"
                       >
                         <img
-                          src={resolvedPosterSrc}
+                          src={primarySrc}
                           alt={`${notice.title} Official Poster`}
                           className="horizontal-poster-img"
                           loading="lazy"
