@@ -13,9 +13,21 @@ import {
 } from 'lucide-react';
 import { NOTICES_AND_EVENTS } from '../data/communityData';
 
+function isRemovedOpenSourceCard(notice) {
+  const combined = `${notice.id || ''} ${notice.title || ''}`.toLowerCase();
+  return (
+    notice.type === 'upcoming' &&
+    (combined.includes('open-source') || combined.includes('open source'))
+  );
+}
+
 export default function NoticeBoard() {
   const [activePhotoIndex, setActivePhotoIndex] = useState({});
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
+
+  const visibleNotices = NOTICES_AND_EVENTS.filter(
+    (notice) => !isRemovedOpenSourceCard(notice)
+  );
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -46,7 +58,7 @@ export default function NoticeBoard() {
 
         {/* Horizontal Notices & Events List */}
         <div className="notices-horizontal-list">
-          {NOTICES_AND_EVENTS.map((notice) => {
+          {visibleNotices.map((notice) => {
             const isUpcoming = notice.type === 'upcoming';
             const currentPhotoIdx = activePhotoIndex[notice.id] || 0;
             const hasPhotos = notice.photos && notice.photos.length > 0;
@@ -161,7 +173,7 @@ export default function NoticeBoard() {
 
                       <div className="banner-footer-quote">
                         <span>
-                          "Building genuine technology innovators from Day 1 on campus."
+                          &ldquo;Building genuine technology innovators from Day 1 on campus.&rdquo;
                         </span>
                       </div>
                     </div>
