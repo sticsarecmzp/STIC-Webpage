@@ -3,14 +3,7 @@ import { ArrowDown, Bell, Mail, UserPlus, Calendar, MapPin, ArrowRight } from 'l
 import { WhatsAppIcon } from './Icons';
 import { COMMUNITY_INFO, COMMUNITY_STATS, NOTICES_AND_EVENTS } from '../data/communityData';
 
-const HERO_EVENT_PHOTOS = Array.from({ length: 14 }, (_, i) => {
-  const num = String(i + 1).padStart(2, '0');
-  return {
-    src: `/assets/open-source-day/event-${num}.jpeg`,
-    alt: `Open Source Day 2026 @ SAREC Mirzapur — Moment ${i + 1}`,
-    caption: `Open Source Day 2026 — Moment ${i + 1} / 14`,
-  };
-});
+const HERO_EVENT_IMAGE = '/assets/open-source-day/event-13.jpeg';
 
 export default function Hero() {
   const upcomingEvents = NOTICES_AND_EVENTS.filter(
@@ -18,8 +11,6 @@ export default function Hero() {
   );
 
   const [currentNoticeIdx, setCurrentNoticeIdx] = useState(0);
-  const [photoIdx, setPhotoIdx] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   // Auto-cycle through upcoming announcements if more than one exists
   useEffect(() => {
@@ -30,21 +21,7 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, [upcomingEvents.length]);
 
-  // Auto-cycle through event photos every 3 seconds
-  useEffect(() => {
-    if (isPaused) return;
-    const photoTimer = setInterval(() => {
-      setPhotoIdx((prev) => (prev + 1) % HERO_EVENT_PHOTOS.length);
-    }, 3000);
-    return () => clearInterval(photoTimer);
-  }, [isPaused]);
-
   const activeNotice = upcomingEvents[currentNoticeIdx] || NOTICES_AND_EVENTS[0];
-  const activePhoto = HERO_EVENT_PHOTOS[photoIdx] || HERO_EVENT_PHOTOS[0];
-
-  const handleNextPhoto = () => {
-    setPhotoIdx((prev) => (prev + 1) % HERO_EVENT_PHOTOS.length);
-  };
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -135,12 +112,8 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Featured Upcoming Event Announcement & 3s Photo Carousel */}
-          <div
-            className="hero-right-showcase"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-          >
+          {/* Right Column: Featured Upcoming Event Announcement Card */}
+          <div className="hero-right-showcase">
             <div className="neo-card hero-event-notice-card">
 
               {/* Live Header Bar */}
@@ -154,28 +127,28 @@ export default function Hero() {
                 </span>
               </div>
 
-              {/* Event Photo Carousel Showcase */}
+              {/* Event Image Showcase */}
               <div
                 className="hero-notice-poster-box"
-                onClick={handleNextPhoto}
+                onClick={() => scrollToSection('notices')}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    handleNextPhoto();
+                    scrollToSection('notices');
                   }
                 }}
-                title="Click for next photo (auto-slides every 3s)"
+                title="Click to view full notice and event details"
               >
                 <img
-                  src={activePhoto.src}
-                  alt={activePhoto.alt}
+                  src={HERO_EVENT_IMAGE}
+                  alt={`${activeNotice.title} — event-13.jpeg`}
                   className="hero-notice-poster-img"
                   loading="eager"
                 />
                 <div className="hero-notice-poster-hover-tag">
-                  <span>{activePhoto.caption} &bull; Next &rarr;</span>
+                  <span>View in Notice Board &rarr;</span>
                 </div>
               </div>
 
