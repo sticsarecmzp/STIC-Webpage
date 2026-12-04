@@ -3,7 +3,7 @@ import { ArrowDown, Bell, Mail, UserPlus, Calendar, MapPin, ArrowRight } from 'l
 import { WhatsAppIcon } from './Icons';
 import { COMMUNITY_INFO, COMMUNITY_STATS, NOTICES_AND_EVENTS } from '../data/communityData';
 
-const HERO_EVENT_IMAGE = '/assets/open-source-day/event-13.jpeg';
+const HERO_EVENT_IMAGE = '/assets/open-source-day/event-06.jpeg';
 const HERO_BADGE_LABEL = 'Open Source Day';
 
 export default function Hero() {
@@ -113,7 +113,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Featured Event Card with event-13.jpeg & Updated Pill Label */}
+          {/* Right Column: Featured Event Card with event-06.jpeg */}
           <div className="hero-right-showcase">
             <div className="neo-card hero-event-notice-card">
 
@@ -144,7 +144,7 @@ export default function Hero() {
               >
                 <img
                   src={HERO_EVENT_IMAGE}
-                  alt={`${activeNotice.title} — event-13.jpeg`}
+                  alt={`${activeNotice.title} — event-06.jpeg`}
                   className="hero-notice-poster-img"
                   loading="eager"
                 />
