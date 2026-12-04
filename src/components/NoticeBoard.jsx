@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   Calendar,
@@ -14,6 +13,21 @@ import {
   Terminal
 } from 'lucide-react';
 import { NOTICES_AND_EVENTS } from '../data/communityData';
+
+const EVENT_13_SRC = '/assets/open-source-day/event.13.jpeg';
+const EVENT_13_FALLBACK_SRC = '/assets/open-source-day/event.13';
+
+function isOpenSourceDayNotice(notice) {
+  const combined = `${notice.id || ''} ${notice.title || ''}`.toLowerCase();
+  return combined.includes('open-source') || combined.includes('open source');
+}
+
+function getResolvedMediaSrc(notice, originalSrc) {
+  if (isOpenSourceDayNotice(notice)) {
+    return EVENT_13_SRC;
+  }
+  return originalSrc || '/assets/Poster.jpeg';
+}
 
 export default function NoticeBoard() {
   const [activePhotoIndex, setActivePhotoIndex] = useState({});
@@ -50,11 +64,19 @@ export default function NoticeBoard() {
         <div className="notices-horizontal-list">
           {NOTICES_AND_EVENTS.map((notice) => {
             const isUpcoming = notice.type === 'upcoming';
+            const isOsdNotice = isOpenSourceDayNotice(notice);
             const currentPhotoIdx = activePhotoIndex[notice.id] || 0;
             const hasPhotos = notice.photos && notice.photos.length > 0;
-            const activePhoto = hasPhotos
+            const rawActivePhoto = hasPhotos
               ? notice.photos[currentPhotoIdx]
               : null;
+            const activePhoto = rawActivePhoto
+              ? {
+                  ...rawActivePhoto,
+                  url: getResolvedMediaSrc(notice, rawActivePhoto.url),
+                }
+              : null;
+            const resolvedPosterSrc = getResolvedMediaSrc(notice, notice.poster);
 
             return (
               <div
@@ -65,7 +87,37 @@ export default function NoticeBoard() {
               >
                 {/* Left Column: Media */}
                 <div className="notice-card-visual">
-                  {hasPhotos ? (
+                  {isOsdNotice && !hasPhotos ? (
+                    <div className="horizontal-poster-box">
+                      <button
+                        type="button"
+                        className="horizontal-poster-preview"
+                        onClick={() =>
+                          setLightboxPhoto({
+                            url: resolvedPosterSrc,
+                            alt: `${notice.title} — event.13`,
+                            caption: `${notice.title} (event.13)`,
+                          })
+                        }
+                        title="Click to view full resolution image"
+                      >
+                        <img
+                          src={resolvedPosterSrc}
+                          alt={`${notice.title} — event.13`}
+                          className="horizontal-poster-img"
+                          loading="lazy"
+                          onError={(e) => {
+                            if (
+                              e.currentTarget.dataset.fallbackApplied !== 'true'
+                            ) {
+                              e.currentTarget.dataset.fallbackApplied = 'true';
+                              e.currentTarget.src = EVENT_13_FALLBACK_SRC;
+                            }
+                          }}
+                        />
+                      </button>
+                    </div>
+                  ) : hasPhotos ? (
                     <div className="horizontal-media-box">
                       <div
                         className="horizontal-photo-preview"
@@ -85,6 +137,15 @@ export default function NoticeBoard() {
                           alt={activePhoto.alt}
                           className="horizontal-preview-img"
                           loading="lazy"
+                          onError={(e) => {
+                            if (
+                              isOsdNotice &&
+                              e.currentTarget.dataset.fallbackApplied !== 'true'
+                            ) {
+                              e.currentTarget.dataset.fallbackApplied = 'true';
+                              e.currentTarget.src = EVENT_13_FALLBACK_SRC;
+                            }
+                          }}
                         />
 
                         <div className="horizontal-photo-overlay">
@@ -102,6 +163,10 @@ export default function NoticeBoard() {
                       <div className="horizontal-thumbs-track">
                         {notice.photos.map((photo, pIdx) => {
                           const isThumbSelected = currentPhotoIdx === pIdx;
+                          const thumbSrc = getResolvedMediaSrc(
+                            notice,
+                            photo.url
+                          );
 
                           return (
                             <button
@@ -116,10 +181,22 @@ export default function NoticeBoard() {
                               aria-label={`View photo ${pIdx + 1}: ${photo.caption}`}
                             >
                               <img
-                                src={photo.url}
+                                src={thumbSrc}
                                 alt=""
                                 className="horizontal-thumb-img"
                                 loading="lazy"
+                                onError={(e) => {
+                                  if (
+                                    isOsdNotice &&
+                                    e.currentTarget.dataset.fallbackApplied !==
+                                      'true'
+                                  ) {
+                                    e.currentTarget.dataset.fallbackApplied =
+                                      'true';
+                                    e.currentTarget.src =
+                                      EVENT_13_FALLBACK_SRC;
+                                  }
+                                }}
                               />
                             </button>
                           );
@@ -129,14 +206,14 @@ export default function NoticeBoard() {
                   ) : notice.poster ? (
                     <div className="horizontal-poster-box">
                       <a
-                        href={notice.poster || '/assets/Poster.jpeg'}
+                        href={resolvedPosterSrc}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="horizontal-poster-preview"
                         title="Click to view full resolution poster in new tab"
                       >
                         <img
-                          src={notice.poster || '/assets/Poster.jpeg'}
+                          src={resolvedPosterSrc}
                           alt={`${notice.title} Official Poster`}
                           className="horizontal-poster-img"
                           loading="lazy"
@@ -298,7 +375,8 @@ export default function NoticeBoard() {
         {/* Community Submission Box */}
         <div className="notices-footer-note">
           <div className="footer-note-left">
-            
+            <Sparkles size={14} />
+            <span>Community events &amp; notices updated by STIC, SAREC Mirzapur.</span>
           </div>
         </div>
       </div>
@@ -329,6 +407,12 @@ export default function NoticeBoard() {
                 src={lightboxPhoto.url}
                 alt={lightboxPhoto.alt}
                 className="lightbox-full-img"
+                onError={(e) => {
+                  if (e.currentTarget.dataset.fallbackApplied !== 'true') {
+                    e.currentTarget.dataset.fallbackApplied = 'true';
+                    e.currentTarget.src = EVENT_13_FALLBACK_SRC;
+                  }
+                }}
               />
             </div>
 
