@@ -6,7 +6,7 @@ const SLIDE_IMAGES = Array.from({ length: 14 }, (_, i) => {
   return {
     src: `/assets/open-source-day/event-${num}.jpeg`,
     alt: `Open Source Day 2026 moment ${i + 1}`,
-    caption: `Open Source Day 2026 — Moment ${i + 1}`,
+    caption: `Open Source Day 2026 @ SAREC Mirzapur — Moment ${i + 1}`,
   };
 });
 
@@ -47,6 +47,7 @@ const ADDITIONAL_TEAM_MEMBERS = [
 export default function OpenSourceDay() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const totalSlides = SLIDE_IMAGES.length;
 
@@ -59,160 +60,217 @@ export default function OpenSourceDay() {
   };
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || isExpanded) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [isPaused, totalSlides]);
+  }, [isPaused, isExpanded, totalSlides]);
 
   const currentSlide = SLIDE_IMAGES[currentIndex];
 
   return (
-    <section id="open-source-day-2026" className="osd-section">
-      {/* Event Card & Description */}
-      <div className="osd-card">
-        <h2>Open Source Day 2026</h2>
-        <p className="osd-description">
-          This part of Open Source Day was all about exploring, learning, and
-          trying things out!
-        </p>
-
-        <ul className="osd-highlights">
-          <li>
-            Three valuable learning experiences, fresh ideas, and new
-            possibilities — all in one event!
-          </li>
-          <li>
-            14 photo moments from sessions, interactive talks, and community
-            activities
-          </li>
-          <li>Connect with us on other platforms...</li>
-        </ul>
-
-        {/* Automatic Photo Carousel (3s interval + Prev/Next) */}
-        <div
-          className="osd-carousel"
+    <section id="open-source-day-2026" className="osd-wrapper">
+      <div className="osd-cards-row">
+        {/* Card 1: Main Event Showcase + 3s Carousel & Thumbnails */}
+        <article
+          className="osd-event-card osd-card-featured"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="osd-slide-frame">
+          <div className="osd-media-box">
             <img
               src={currentSlide.src}
               alt={currentSlide.alt}
-              className="osd-slide-img"
+              className="osd-main-img"
             />
-            <div className="osd-slide-caption">
-              <span>{currentSlide.caption}</span>
-              <span>
-                {currentIndex + 1} / {totalSlides}
+            <div className="osd-media-overlay">
+              <span className="osd-media-caption">
+                {currentSlide.caption} ({currentIndex + 1}/{totalSlides})
               </span>
+              <button
+                type="button"
+                className="osd-expand-btn"
+                onClick={() => setIsExpanded(true)}
+              >
+                &#8599; Expand
+              </button>
             </div>
           </div>
 
-          <div className="osd-carousel-controls">
-            <button type="button" onClick={handlePrev}>
-              Previous
-            </button>
-            <button type="button" onClick={handleNext}>
-              Next
-            </button>
-          </div>
-
-          <div className="osd-dots">
-            {SLIDE_IMAGES.map((_, idx) => (
+          <div className="osd-thumb-strip">
+            {SLIDE_IMAGES.map((img, idx) => (
               <button
-                key={idx}
+                key={img.src}
                 type="button"
-                aria-label={`Go to slide ${idx + 1}`}
-                className={idx === currentIndex ? "active" : ""}
+                className={`osd-thumb-item ${idx === currentIndex ? "is-active" : ""}`}
                 onClick={() => setCurrentIndex(idx)}
-              />
+                aria-label={`Select photo ${idx + 1}`}
+              >
+                <img src={img.src} alt={img.alt} loading="lazy" />
+              </button>
             ))}
           </div>
-        </div>
-      </div>
 
-      {/* Sessions: WikiClub, Kaggle, Women in Tech */}
-      <div className="osd-grid">
-        <div className="osd-box">
-          <h3>WikiClub Session</h3>
-          <p>
-            Participants explored the idea behind WikiClub, its community,
-            opportunities, and practical ways to get involved.
-          </p>
-        </div>
-        <div className="osd-box">
-          <h3>Kaggle Session</h3>
-          <p>
-            We dived into Kaggle, discovering its features, learning how to use
-            the platform, and exploring opportunities in data science and
-            machine learning through practical demonstrations.
-          </p>
-        </div>
-        <div className="osd-box">
-          <h3>Women in Tech</h3>
-          <p>
-            An inspiring session celebrating women in technology, their
-            contributions, and the importance of building a more inclusive tech
-            community.
-          </p>
-        </div>
-      </div>
+          <div className="osd-badge-row">
+            <span className="osd-badge osd-badge-amber">OPEN SOURCE DAY</span>
+            <span className="osd-meta-tag">Community &amp; Tech Sprint</span>
+            <span className="osd-meta-right">SAREC Mirzapur</span>
+          </div>
 
-      {/* Speakers, Director & Faculty, Organizing Team */}
-      <div className="osd-grid">
-        <div className="osd-box">
-          <h3>Speakers & Guests</h3>
-          <p>{SPEAKERS_AND_GUESTS.join(", ")}</p>
-        </div>
+          <h2 className="osd-card-title">
+            Open Source Day 2026 (Collab: GDG Prayagraj, TFUG &amp; WikiClub Tech)
+          </h2>
 
-        <div className="osd-box">
-          <h3>Director & Faculty</h3>
-          <p>
-            <strong>Director:</strong> Prof. K. S. Verma
+          <p className="osd-card-text">
+            This part of Open Source Day was all about exploring, learning, and
+            trying things out! Three valuable learning experiences, fresh ideas,
+            and new possibilities — all in one event.
           </p>
-          <p>
-            <strong>Faculty Coordinator:</strong> Dr. Amit Kumar Tiwari
-          </p>
-          <p>
-            <strong>Faculty Mentors:</strong> Dr. Abhinav Gupta, Dr. Prince
-            Rajpoot
-          </p>
-        </div>
 
-        <div className="osd-box">
-          <h3>Organising Team & Volunteers</h3>
-          <p>
-            <strong>Core Team:</strong> {CORE_ORGANIZING_TEAM.join(", ")}
-          </p>
-          <p>
-            <strong>Team Members:</strong> {ADDITIONAL_TEAM_MEMBERS.join(", ")}
-          </p>
-          <p>
-            <strong>Supporting Communities:</strong>{" "}
-            {SUPPORTING_COMMUNITIES.join(", ")}
-          </p>
-        </div>
-      </div>
+          <div className="osd-highlight-box">
+            <div className="osd-highlight-label">HIGHLIGHTS:</div>
+            <p>
+              Hands-on WikiClub, Kaggle, and Women in Tech sessions, 14 curated
+              event moments, guest talks, faculty mentorship, and community
+              collaboration. Connect with us on other platforms!
+            </p>
+          </div>
 
-      {/* Event Gallery */}
-      <div className="osd-gallery-section">
-        <h3>Event Gallery</h3>
-        <div className="osd-gallery-grid">
-          {SLIDE_IMAGES.map((img, idx) => (
+          <div className="osd-card-actions">
             <button
-              key={img.src}
               type="button"
-              className="osd-thumb-btn"
-              onClick={() => setCurrentIndex(idx)}
+              className="osd-btn-primary"
+              onClick={() => setIsExpanded(true)}
             >
-              <img src={img.src} alt={img.alt} loading="lazy" />
+              Open Full Gallery &#8599;
             </button>
-          ))}
-        </div>
+            <button
+              type="button"
+              className="osd-btn-secondary"
+              onClick={handleNext}
+            >
+              Next Photo &rarr;
+            </button>
+          </div>
+        </article>
+
+        {/* Card 2: WikiClub, Kaggle & Women in Tech Sessions */}
+        <article className="osd-event-card">
+          <div className="osd-badge-row">
+            <span className="osd-badge osd-badge-teal">TRACK SESSIONS</span>
+            <span className="osd-meta-tag">3 Learning Tracks</span>
+          </div>
+
+          <h3 className="osd-card-title">
+            WikiClub, Kaggle &amp; Women in Tech Sessions
+          </h3>
+
+          <div className="osd-session-list">
+            <div className="osd-session-item">
+              <h4>WikiClub Session</h4>
+              <p>
+                Participants explored the idea behind WikiClub, its community,
+                opportunities, and practical ways to get involved.
+              </p>
+            </div>
+
+            <div className="osd-session-item">
+              <h4>Kaggle Session</h4>
+              <p>
+                We dived into Kaggle, discovering its features, learning how to
+                use the platform, and exploring opportunities in data science and
+                machine learning through practical demonstrations.
+              </p>
+            </div>
+
+            <div className="osd-session-item">
+              <h4>Women in Tech</h4>
+              <p>
+                An inspiring session celebrating women in technology, their
+                contributions, and the importance of building a more inclusive
+                tech community.
+              </p>
+            </div>
+          </div>
+
+          <div className="osd-highlight-box">
+            <div className="osd-highlight-label">SUPPORTING COMMUNITIES:</div>
+            <p>{SUPPORTING_COMMUNITIES.join(" • ")}</p>
+          </div>
+        </article>
+
+        {/* Card 3: Speakers, Director, Faculty & Organising Team */}
+        <article className="osd-event-card">
+          <div className="osd-badge-row">
+            <span className="osd-badge osd-badge-teal">PEOPLE &amp; MENTORS</span>
+            <span className="osd-meta-tag">Speakers &amp; Team</span>
+          </div>
+
+          <h3 className="osd-card-title">
+            Speakers, Guests, Leadership &amp; Organising Team
+          </h3>
+
+          <div className="osd-info-block">
+            <strong>Speakers &amp; Guests:</strong>
+            <p>{SPEAKERS_AND_GUESTS.join(", ")}</p>
+          </div>
+
+          <div className="osd-info-block">
+            <strong>Director &amp; Faculty:</strong>
+            <p>
+              Director: Prof. K. S. Verma | Faculty Coordinator: Dr. Amit Kumar
+              Tiwari | Faculty Mentors: Dr. Abhinav Gupta &amp; Dr. Prince
+              Rajpoot
+            </p>
+          </div>
+
+          <div className="osd-highlight-box">
+            <div className="osd-highlight-label">ORGANISING TEAM:</div>
+            <p>
+              <strong>Core Team:</strong> {CORE_ORGANIZING_TEAM.join(", ")}.{" "}
+              <strong>Team Members:</strong>{" "}
+              {ADDITIONAL_TEAM_MEMBERS.join(", ")}, and all volunteers.
+            </p>
+          </div>
+        </article>
       </div>
+
+      {/* Expand Lightbox Modal */}
+      {isExpanded && (
+        <div
+          className="osd-modal-backdrop"
+          onClick={() => setIsExpanded(false)}
+        >
+          <div
+            className="osd-modal-box"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={currentSlide.src}
+              alt={currentSlide.alt}
+              className="osd-modal-img"
+            />
+            <div className="osd-modal-bar">
+              <span>
+                {currentSlide.caption} ({currentIndex + 1} / {totalSlides})
+              </span>
+              <div className="osd-modal-btns">
+                <button type="button" onClick={handlePrev}>
+                  Prev
+                </button>
+                <button type="button" onClick={handleNext}>
+                  Next
+                </button>
+                <button type="button" onClick={() => setIsExpanded(false)}>
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
