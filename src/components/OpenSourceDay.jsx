@@ -1,1 +1,156 @@
+import React, { useState, useEffect } from "react";
 
+const SLIDE_IMAGES = Array.from({ length: 14 }, (_, i) => {
+  const num = String(i + 1).padStart(2, "0");
+  return {
+    src: `/assets/open-source-day/event-${num}.jpeg`,
+    alt: `Open Source Day 2026 moment ${i + 1}`,
+    caption: `Open Source Day 2026 — Glimpse ${i + 1}`,
+  };
+});
+
+export default function OpenSourceDay() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const totalSlides = SLIDE_IMAGES.length;
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
+  };
+
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
+    }, 3000); // Har 3 seconds mein automatic slide
+
+    return () => clearInterval(interval);
+  }, [isPaused, totalSlides]);
+
+  const currentSlide = SLIDE_IMAGES[currentIndex];
+
+  return (
+    <section id="open-source-day-2026" className="osd-section">
+      {/* Event Card & Description */}
+      <div className="osd-card">
+        <h2>Open Source Day 2026</h2>
+        <p className="osd-description">
+          Open Source Day 2026 brought together developers, students, and
+          community contributors for hands-on sessions, collaborative coding,
+          and open-source showcases.
+        </p>
+
+        <ul className="osd-highlights">
+          <li>14+ curated photo moments from sessions, talks, and demos</li>
+          <li>Interactive tracks covering WikiClub, Kaggle, and Women in Tech</li>
+          <li>Guidance from guest speakers, faculty, and the organizing team</li>
+        </ul>
+
+        {/* Automatic Photo Carousel (3s interval + Prev/Next) */}
+        <div
+          className="osd-carousel"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <div className="osd-slide-frame">
+            <img
+              src={currentSlide.src}
+              alt={currentSlide.alt}
+              className="osd-slide-img"
+            />
+            <div className="osd-slide-caption">
+              <span>{currentSlide.caption}</span>
+              <span>
+                {currentIndex + 1} / {totalSlides}
+              </span>
+            </div>
+          </div>
+
+          <div className="osd-carousel-controls">
+            <button type="button" onClick={handlePrev}>
+              Previous
+            </button>
+            <button type="button" onClick={handleNext}>
+              Next
+            </button>
+          </div>
+
+          <div className="osd-dots">
+            {SLIDE_IMAGES.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`Go to slide ${idx + 1}`}
+                className={idx === currentIndex ? "active" : ""}
+                onClick={() => setCurrentIndex(idx)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Sessions: WikiClub, Kaggle, Women in Tech */}
+      <div className="osd-grid">
+        <div className="osd-box">
+          <h3>WikiClub Session</h3>
+          <p>
+            Open knowledge contributions, Wikipedia/Wikimedia workflows, and
+            community editing best practices.
+          </p>
+        </div>
+        <div className="osd-box">
+          <h3>Kaggle Session</h3>
+          <p>
+            Data exploration, open datasets, notebook workflows, and practical
+            machine learning problem-solving.
+          </p>
+        </div>
+        <div className="osd-box">
+          <h3>Women in Tech</h3>
+          <p>
+            Highlighting women leaders, inclusive open-source participation,
+            mentorship, and career pathways.
+          </p>
+        </div>
+      </div>
+
+      {/* Speakers, Director & Faculty, Organizing Team */}
+      <div className="osd-grid">
+        <div className="osd-box">
+          <h3>Guest Speakers</h3>
+          <p>[Guest Speaker Names & Topics]</p>
+        </div>
+        <div className="osd-box">
+          <h3>Director & Faculty</h3>
+          <p>[Director Name, Faculty Coordinator(s) & Department Details]</p>
+        </div>
+        <div className="osd-box">
+          <h3>Organizing Team</h3>
+          <p>[Student Leads, Coordinators & Volunteers]</p>
+        </div>
+      </div>
+
+      {/* Event Gallery */}
+      <div className="osd-gallery-section">
+        <h3>Event Gallery</h3>
+        <div className="osd-gallery-grid">
+          {SLIDE_IMAGES.map((img, idx) => (
+            <button
+              key={img.src}
+              type="button"
+              className="osd-thumb-btn"
+              onClick={() => setCurrentIndex(idx)}
+            >
+              <img src={img.src} alt={img.alt} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
