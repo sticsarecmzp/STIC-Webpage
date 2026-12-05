@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import "./OpenSourceDay.css";
 
-const BASE_EVENT_IMAGES = Array.from({ length: 14 }, (_, i) => {
+const SIDE_CARD_IMAGE = "/assets/open-source-day/event-13.jpeg";
+
+const SLIDE_IMAGES = Array.from({ length: 14 }, (_, i) => {
   const num = String(i + 1).padStart(2, "0");
   return {
     src: `/assets/open-source-day/event-${num}.jpeg`,
@@ -9,15 +11,6 @@ const BASE_EVENT_IMAGES = Array.from({ length: 14 }, (_, i) => {
     caption: `Open Source Day 2026 @ SAREC Mirzapur — Moment ${i + 1}`,
   };
 });
-
-const SLIDE_IMAGES = [
-  ...BASE_EVENT_IMAGES,
-  {
-    src: "/assets/open-source-day/event.13.jpeg",
-    alt: "Open Source Day 2026 group photo (event.13)",
-    caption: "Open Source Day 2026 @ SAREC Mirzapur — Group Moment (event.13)",
-  },
-];
 
 const SPEAKERS_AND_GUESTS = [
   "Ankit Kumar Verma",
@@ -56,7 +49,7 @@ const ADDITIONAL_TEAM_MEMBERS = [
 export default function OpenSourceDay() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [expandedPhoto, setExpandedPhoto] = useState(null);
 
   const totalSlides = SLIDE_IMAGES.length;
 
@@ -69,15 +62,33 @@ export default function OpenSourceDay() {
   };
 
   useEffect(() => {
-    if (isPaused || isExpanded) return;
+    if (isPaused || Boolean(expandedPhoto)) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [isPaused, isExpanded, totalSlides]);
+  }, [isPaused, expandedPhoto, totalSlides]);
 
   const currentSlide = SLIDE_IMAGES[currentIndex];
+
+  const handleOpenCarouselModal = () => {
+    setExpandedPhoto({
+      src: currentSlide.src,
+      alt: currentSlide.alt,
+      caption: `${currentSlide.caption} (${currentIndex + 1} / ${totalSlides})`,
+      isCarousel: true,
+    });
+  };
+
+  const handleOpenSideImageModal = (label) => {
+    setExpandedPhoto({
+      src: SIDE_CARD_IMAGE,
+      alt: `Open Source Day 2026 @ SAREC Mirzapur — ${label}`,
+      caption: `Open Source Day 2026 @ SAREC Mirzapur — ${label} (event-13.jpeg)`,
+      isCarousel: false,
+    });
+  };
 
   return (
     <section id="open-source-day-2026" className="osd-wrapper">
@@ -101,7 +112,7 @@ export default function OpenSourceDay() {
               <button
                 type="button"
                 className="osd-expand-btn"
-                onClick={() => setIsExpanded(true)}
+                onClick={handleOpenCarouselModal}
               >
                 &#8599; Expand
               </button>
@@ -142,8 +153,8 @@ export default function OpenSourceDay() {
             <div className="osd-highlight-label">HIGHLIGHTS:</div>
             <p>
               Hands-on WikiClub, Kaggle, and Women in Tech sessions, curated
-              event moments including event.13, speakers, faculty guidance, and
-              community collaboration. Connect with us on other platforms!
+              event moments including event-13.jpeg, speakers, faculty guidance,
+              and community collaboration. Connect with us on other platforms!
             </p>
           </div>
 
@@ -151,7 +162,7 @@ export default function OpenSourceDay() {
             <button
               type="button"
               className="osd-btn-primary"
-              onClick={() => setIsExpanded(true)}
+              onClick={handleOpenCarouselModal}
             >
               View Full Photo &#8599;
             </button>
@@ -165,7 +176,7 @@ export default function OpenSourceDay() {
           </div>
         </article>
 
-        {/* Card 2: WikiClub, Kaggle & Women in Tech Sessions */}
+        {/* Card 2: WikiClub, Kaggle & Women in Tech Sessions + Bottom Space Image */}
         <article className="osd-event-card">
           <div className="osd-badge-row">
             <span className="osd-badge osd-badge-teal">TRACK SESSIONS</span>
@@ -208,9 +219,27 @@ export default function OpenSourceDay() {
             <div className="osd-highlight-label">SUPPORTING COMMUNITIES:</div>
             <p>{SUPPORTING_COMMUNITIES.join(" • ")}</p>
           </div>
+
+          <div className="osd-side-image-slot" style={{ marginTop: "auto", paddingTop: "1rem" }}>
+            <img
+              src={SIDE_CARD_IMAGE}
+              alt="Open Source Day 2026 @ SAREC Mirzapur — Track Sessions"
+              className="osd-side-card-img"
+              loading="lazy"
+              onClick={() => handleOpenSideImageModal("Track Sessions")}
+              style={{
+                width: "100%",
+                height: "200px",
+                objectFit: "cover",
+                borderRadius: "10px",
+                cursor: "pointer",
+                display: "block",
+              }}
+            />
+          </div>
         </article>
 
-        {/* Card 3: Speakers, Director, Faculty & Organising Team */}
+        {/* Card 3: Speakers, Director, Faculty & Organising Team + Bottom Space Image */}
         <article className="osd-event-card">
           <div className="osd-badge-row">
             <span className="osd-badge osd-badge-teal">PEOPLE &amp; MENTORS</span>
@@ -243,35 +272,83 @@ export default function OpenSourceDay() {
               {ADDITIONAL_TEAM_MEMBERS.join(", ")}, and all volunteers.
             </p>
           </div>
+
+          <div className="osd-side-image-slot" style={{ marginTop: "auto", paddingTop: "1rem" }}>
+            <img
+              src={SIDE_CARD_IMAGE}
+              alt="Open Source Day 2026 @ SAREC Mirzapur — Speakers & Organising Team"
+              className="osd-side-card-img"
+              loading="lazy"
+              onClick={() => handleOpenSideImageModal("Speakers & Organising Team")}
+              style={{
+                width: "100%",
+                height: "200px",
+                objectFit: "cover",
+                borderRadius: "10px",
+                cursor: "pointer",
+                display: "block",
+              }}
+            />
+          </div>
         </article>
       </div>
 
-      {isExpanded && (
+      {expandedPhoto && (
         <div
           className="osd-modal-backdrop"
-          onClick={() => setIsExpanded(false)}
+          onClick={() => setExpandedPhoto(null)}
         >
           <div
             className="osd-modal-box"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={currentSlide.src}
-              alt={currentSlide.alt}
+              src={expandedPhoto.src}
+              alt={expandedPhoto.alt}
               className="osd-modal-img"
             />
             <div className="osd-modal-bar">
-              <span>
-                {currentSlide.caption} ({currentIndex + 1} / {totalSlides})
-              </span>
+              <span>{expandedPhoto.caption}</span>
               <div className="osd-modal-btns">
-                <button type="button" onClick={handlePrev}>
-                  Prev
-                </button>
-                <button type="button" onClick={handleNext}>
-                  Next
-                </button>
-                <button type="button" onClick={() => setIsExpanded(false)}>
+                {expandedPhoto.isCarousel && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handlePrev();
+                        const prevIdx =
+                          currentIndex === 0 ? totalSlides - 1 : currentIndex - 1;
+                        const prevSlide = SLIDE_IMAGES[prevIdx];
+                        setExpandedPhoto({
+                          src: prevSlide.src,
+                          alt: prevSlide.alt,
+                          caption: `${prevSlide.caption} (${prevIdx + 1} / ${totalSlides})`,
+                          isCarousel: true,
+                        });
+                      }}
+                    >
+                      Prev
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleNext();
+                        const nextIdx =
+                          currentIndex === totalSlides - 1 ? 0 : currentIndex + 1;
+                        const nextSlide = SLIDE_IMAGES[nextIdx];
+                        setExpandedPhoto({
+                          src: nextSlide.src,
+                          alt: nextSlide.alt,
+                          caption: `${nextSlide.caption} (${nextIdx + 1} / ${totalSlides})`,
+                          isCarousel: true,
+                        });
+                      }}
+                    >
+                      Next
+                    </button>
+                  </>
+                )}
+                <button type="button" onClick={() => setExpandedPhoto(null)}>
                   Close
                 </button>
               </div>
