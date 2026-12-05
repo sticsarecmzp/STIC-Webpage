@@ -127,25 +127,25 @@ export const FOCUS_AREAS = [
 
 export const NOTICES_AND_EVENTS = [
   {
-    id: "event-upcoming-opensource",
-    type: "upcoming",
-    category: "Workshop",
+    id: "event-past-opensource",
+    type: "past",
+    category: "Workshop & Sprint",
     title: "Open Source Day (Collab: WikiClub Tech & GDG Prayagraj)",
-    poster: "/assets/Poster.jpeg",
-    date: "Upcoming Campus Event",
-    time: "Contribution Sprint",
-    venue: "Central Computer Center / Seminar Hall",
-    badge: "Upcoming",
+    poster: "/assets/open-source-day/event-06.jpeg",
+    date: "Completed Event",
+    time: "Contribution Sprint & Sessions",
+    venue: "Central Computer Center / Seminar Hall, SAREC Mirzapur",
+    badge: "Past Event",
     accent: "cyan",
     description:
-      "A hands-on sprint with WikiClub Tech and GDG Prayagraj. Learn Git, discover beginner-friendly issues, and submit your first open-source pull requests.",
-    eligibility:
-      "Open to all B.Tech students (1st–4th Year) across all departments.",
+      "Hands-on open-source sprint and session series with WikiClub Tech and GDG Prayagraj featuring Git workflows, WikiClub, Kaggle, and Women in Tech.",
+    recap:
+      "Covered open-source contributions, WikiClub, Kaggle, Women in Tech, speakers, faculty guidance, and student organizing team highlights.",
     actions: [
       {
-        label: "Register for Open Source Day",
-        url: "https://docs.google.com/forms/d/e/1FAIpQLSfUl83plbNbxrTvZvdiUuxyqp1VuQXJDW50QrSvY9xEAZVZqw/viewform?usp=publish-editor",
-        isInternal: false,
+        label: "View Event Recap & Photos",
+        url: "#open-source-day-2026",
+        isInternal: true,
         primary: true
       },
       {
