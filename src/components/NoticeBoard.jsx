@@ -13,22 +13,9 @@ import {
 } from 'lucide-react';
 import { NOTICES_AND_EVENTS } from '../data/communityData';
 
-function isMovedOpenSourceCard(notice) {
-  const combined = `${notice.id || ''} ${notice.title || ''}`.toLowerCase();
-  return (
-    notice.type === 'upcoming' &&
-    (combined.includes('open-source') || combined.includes('open source'))
-  );
-}
-
 export default function NoticeBoard() {
   const [activePhotoIndex, setActivePhotoIndex] = useState({});
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
-
-  const movedOpenSourceNotice = NOTICES_AND_EVENTS.find(isMovedOpenSourceCard);
-  const listNotices = NOTICES_AND_EVENTS.filter(
-    (notice) => !isMovedOpenSourceCard(notice)
-  );
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -44,252 +31,6 @@ export default function NoticeBoard() {
     }));
   };
 
-  const renderNoticeCard = (notice, extraClass = '') => {
-    const isUpcoming = notice.type === 'upcoming';
-    const currentPhotoIdx = activePhotoIndex[notice.id] || 0;
-    const hasPhotos = notice.photos && notice.photos.length > 0;
-    const activePhoto = hasPhotos
-      ? notice.photos[currentPhotoIdx]
-      : null;
-
-    return (
-      <div
-        key={notice.id}
-        className={`neo-card notice-horizontal-card ${
-          isUpcoming ? 'notice-upcoming-glow' : ''
-        } ${extraClass}`.trim()}
-      >
-        {/* Left Column: Media */}
-        <div className="notice-card-visual">
-          {hasPhotos ? (
-            <div className="horizontal-media-box">
-              <div
-                className="horizontal-photo-preview"
-                onClick={() => setLightboxPhoto(activePhoto)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setLightboxPhoto(activePhoto);
-                  }
-                }}
-                title="Click to expand full resolution image"
-              >
-                <img
-                  src={activePhoto.url}
-                  alt={activePhoto.alt}
-                  className="horizontal-preview-img"
-                  loading="lazy"
-                />
-
-                <div className="horizontal-photo-overlay">
-                  <p className="horizontal-photo-caption">
-                    {activePhoto.caption}
-                  </p>
-
-                  <span className="expand-pill">
-                    <Maximize2 size={12} />
-                    <span>Expand</span>
-                  </span>
-                </div>
-              </div>
-
-              <div className="horizontal-thumbs-track">
-                {notice.photos.map((photo, pIdx) => {
-                  const isThumbSelected = currentPhotoIdx === pIdx;
-
-                  return (
-                    <button
-                      key={pIdx}
-                      type="button"
-                      className={`horizontal-thumb-btn ${
-                        isThumbSelected ? 'active' : ''
-                      }`}
-                      onClick={() =>
-                        handlePhotoSelect(notice.id, pIdx)
-                      }
-                      aria-label={`View photo ${pIdx + 1}: ${photo.caption}`}
-                    >
-                      <img
-                        src={photo.url}
-                        alt=""
-                        className="horizontal-thumb-img"
-                        loading="lazy"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ) : notice.poster ? (
-            <div className="horizontal-poster-box">
-              <a
-                href={notice.poster || '/assets/Poster.jpeg'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="horizontal-poster-preview"
-                title="Click to view full resolution poster in new tab"
-              >
-                <img
-                  src={notice.poster || '/assets/Poster.jpeg'}
-                  alt={`${notice.title} Official Poster`}
-                  className="horizontal-poster-img"
-                  loading="lazy"
-                />
-              </a>
-            </div>
-          ) : (
-            <div className="horizontal-banner-box">
-              <div className="banner-top-badge-row">
-                <span className="banner-partner-badge">
-                  <Terminal size={12} />
-                  <span>STIC &bull; SAREC MIRZAPUR</span>
-                </span>
-
-                <span className="banner-live-indicator">
-                  <span className="pulse-dot" />
-                  <span>{notice.badge}</span>
-                </span>
-              </div>
-
-              <div className="banner-highlight-body">
-                <h4 className="banner-notice-name">{notice.title}</h4>
-              </div>
-
-              <div className="banner-footer-quote">
-                <span>
-                  &ldquo;Building genuine technology innovators from Day 1 on campus.&rdquo;
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Right Column: Notice Information */}
-        <div className="notice-card-content">
-          <div className="notice-card-top">
-            <div className="notice-badge-group">
-              <span
-                className={`notice-status-badge badge-${notice.type}`}
-              >
-                {isUpcoming && <span className="pulse-dot" />}
-                <span>{notice.badge}</span>
-              </span>
-
-              <span className="notice-category-tag">
-                {notice.category}
-              </span>
-            </div>
-
-            <div className="notice-datetime-tag">
-              <Calendar size={13} />
-              <span>{notice.date}</span>
-            </div>
-          </div>
-
-          <h3 className="horizontal-notice-title">
-            {notice.title}
-          </h3>
-
-          {notice.speaker && (
-            <div className="notice-speaker-row">
-              <UserCheck size={14} className="speaker-icon" />
-              <span>
-                <strong>Speaker:</strong> {notice.speaker}
-              </span>
-            </div>
-          )}
-
-          {notice.coordinators && (
-            <div className="notice-speaker-row">
-              <Users size={14} className="speaker-icon" />
-              <span>
-                <strong>Coordination:</strong> {notice.coordinators}
-              </span>
-            </div>
-          )}
-
-          <div className="notice-location-row">
-            <div className="notice-loc-item">
-              <MapPin size={13} />
-              <span>{notice.venue}</span>
-            </div>
-
-            {notice.time && (
-              <div className="notice-loc-item">
-                <Clock size={13} />
-                <span>{notice.time}</span>
-              </div>
-            )}
-          </div>
-
-          <p className="notice-desc">{notice.description}</p>
-
-          {notice.eligibility && (
-            <div className="notice-info-box eligibility-box">
-              <span className="info-box-label">Eligible:</span>
-              <span className="info-box-val">
-                {notice.eligibility}
-              </span>
-            </div>
-          )}
-
-          {notice.recap && (
-            <div className="notice-info-box recap-box">
-              <span className="info-box-label">Highlights:</span>
-              <span className="info-box-val">{notice.recap}</span>
-            </div>
-          )}
-
-          <div className="notice-card-actions">
-            {notice.actions &&
-              notice.actions.map((act, aIdx) => {
-                if (act.isInternal) {
-                  return (
-                    <button
-                      key={aIdx}
-                      type="button"
-                      className={`btn btn-sm ${
-                        act.primary ? 'btn-primary' : 'btn-secondary'
-                      }`}
-                      onClick={() => {
-                        if (act.url.startsWith('#')) {
-                          scrollToSection(act.url.replace('#', ''));
-                        } else {
-                          window.history.pushState({}, '', act.url);
-                          window.dispatchEvent(new PopStateEvent('popstate'));
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }
-                      }}
-                    >
-                      <span>{act.label}</span>
-                      <ArrowRight size={13} strokeWidth={2} />
-                    </button>
-                  );
-                }
-
-                return (
-                  <a
-                    key={aIdx}
-                    href={act.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`btn btn-sm ${
-                      act.primary ? 'btn-primary' : 'btn-secondary'
-                    }`}
-                  >
-                    <span>{act.label}</span>
-                    <ExternalLink size={13} strokeWidth={2} />
-                  </a>
-                );
-              })}
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <section id="notices" className="section-padding notices-section">
       <div className="container">
@@ -303,32 +44,253 @@ export default function NoticeBoard() {
           </p>
         </div>
 
-        <div
-          className="notices-split-layout"
-          style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: '1.5rem',
-            flexWrap: 'wrap',
-          }}
-        >
-          {/* Left / Main Area: Horizontal Notices & Events List */}
-          <div
-            className="notices-horizontal-list"
-            style={{ flex: '1 1 680px', minWidth: 0 }}
-          >
-            {listNotices.map((notice) => renderNoticeCard(notice))}
-          </div>
+        {/* Horizontal Notices & Events List */}
+        <div className="notices-horizontal-list">
+          {NOTICES_AND_EVENTS.map((notice) => {
+            const isUpcoming = notice.type === 'upcoming';
+            const currentPhotoIdx = activePhotoIndex[notice.id] || 0;
+            const hasPhotos = notice.photos && notice.photos.length > 0;
+            const activePhoto = hasPhotos
+              ? notice.photos[currentPhotoIdx]
+              : null;
 
-          {/* Right Side Empty Space: Moved Open Source Day Card */}
-          {movedOpenSourceNotice && (
-            <aside
-              className="notices-right-space-slot"
-              style={{ flex: '0 0 360px', maxWidth: '100%' }}
-            >
-              {renderNoticeCard(movedOpenSourceNotice, 'notice-moved-right-card')}
-            </aside>
-          )}
+            return (
+              <div
+                key={notice.id}
+                className={`neo-card notice-horizontal-card ${
+                  isUpcoming ? 'notice-upcoming-glow' : ''
+                }`}
+              >
+                {/* Left Column: Media */}
+                <div className="notice-card-visual">
+                  {hasPhotos ? (
+                    <div className="horizontal-media-box">
+                      <div
+                        className="horizontal-photo-preview"
+                        onClick={() => setLightboxPhoto(activePhoto)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setLightboxPhoto(activePhoto);
+                          }
+                        }}
+                        title="Click to expand full resolution image"
+                      >
+                        <img
+                          src={activePhoto.url}
+                          alt={activePhoto.alt}
+                          className="horizontal-preview-img"
+                          loading="lazy"
+                        />
+
+                        <div className="horizontal-photo-overlay">
+                          <p className="horizontal-photo-caption">
+                            {activePhoto.caption}
+                          </p>
+
+                          <span className="expand-pill">
+                            <Maximize2 size={12} />
+                            <span>Expand</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="horizontal-thumbs-track">
+                        {notice.photos.map((photo, pIdx) => {
+                          const isThumbSelected = currentPhotoIdx === pIdx;
+
+                          return (
+                            <button
+                              key={pIdx}
+                              type="button"
+                              className={`horizontal-thumb-btn ${
+                                isThumbSelected ? 'active' : ''
+                              }`}
+                              onClick={() =>
+                                handlePhotoSelect(notice.id, pIdx)
+                              }
+                              aria-label={`View photo ${pIdx + 1}: ${photo.caption}`}
+                            >
+                              <img
+                                src={photo.url}
+                                alt=""
+                                className="horizontal-thumb-img"
+                                loading="lazy"
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : notice.poster ? (
+                    <div className="horizontal-poster-box">
+                      <a
+                        href={notice.poster || '/assets/Poster.jpeg'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="horizontal-poster-preview"
+                        title="Click to view full resolution poster in new tab"
+                      >
+                        <img
+                          src={notice.poster || '/assets/Poster.jpeg'}
+                          alt={`${notice.title} Official Poster`}
+                          className="horizontal-poster-img"
+                          loading="lazy"
+                        />
+                      </a>
+                    </div>
+                  ) : (
+                    <div className="horizontal-banner-box">
+                      <div className="banner-top-badge-row">
+                        <span className="banner-partner-badge">
+                          <Terminal size={12} />
+                          <span>STIC &bull; SAREC MIRZAPUR</span>
+                        </span>
+
+                        <span className="banner-live-indicator">
+                          <span className="pulse-dot" />
+                          <span>{notice.badge}</span>
+                        </span>
+                      </div>
+
+                      <div className="banner-highlight-body">
+                        <h4 className="banner-notice-name">{notice.title}</h4>
+                      </div>
+
+                      <div className="banner-footer-quote">
+                        <span>
+                          &ldquo;Building genuine technology innovators from Day 1 on campus.&rdquo;
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Right Column: Notice Information */}
+                <div className="notice-card-content">
+                  <div className="notice-card-top">
+                    <div className="notice-badge-group">
+                      <span
+                        className={`notice-status-badge badge-${notice.type}`}
+                      >
+                        {isUpcoming && <span className="pulse-dot" />}
+                        <span>{notice.badge}</span>
+                      </span>
+
+                      <span className="notice-category-tag">
+                        {notice.category}
+                      </span>
+                    </div>
+
+                    <div className="notice-datetime-tag">
+                      <Calendar size={13} />
+                      <span>{notice.date}</span>
+                    </div>
+                  </div>
+
+                  <h3 className="horizontal-notice-title">
+                    {notice.title}
+                  </h3>
+
+                  {notice.speaker && (
+                    <div className="notice-speaker-row">
+                      <UserCheck size={14} className="speaker-icon" />
+                      <span>
+                        <strong>Speaker:</strong> {notice.speaker}
+                      </span>
+                    </div>
+                  )}
+
+                  {notice.coordinators && (
+                    <div className="notice-speaker-row">
+                      <Users size={14} className="speaker-icon" />
+                      <span>
+                        <strong>Coordination:</strong> {notice.coordinators}
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="notice-location-row">
+                    <div className="notice-loc-item">
+                      <MapPin size={13} />
+                      <span>{notice.venue}</span>
+                    </div>
+
+                    {notice.time && (
+                      <div className="notice-loc-item">
+                        <Clock size={13} />
+                        <span>{notice.time}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="notice-desc">{notice.description}</p>
+
+                  {notice.eligibility && (
+                    <div className="notice-info-box eligibility-box">
+                      <span className="info-box-label">Eligible:</span>
+                      <span className="info-box-val">
+                        {notice.eligibility}
+                      </span>
+                    </div>
+                  )}
+
+                  {notice.recap && (
+                    <div className="notice-info-box recap-box">
+                      <span className="info-box-label">Highlights:</span>
+                      <span className="info-box-val">{notice.recap}</span>
+                    </div>
+                  )}
+
+                  <div className="notice-card-actions">
+                    {notice.actions &&
+                      notice.actions.map((act, aIdx) => {
+                        if (act.isInternal) {
+                          return (
+                            <button
+                              key={aIdx}
+                              type="button"
+                              className={`btn btn-sm ${
+                                act.primary ? 'btn-primary' : 'btn-secondary'
+                              }`}
+                              onClick={() => {
+                                if (act.url.startsWith('#')) {
+                                  scrollToSection(act.url.replace('#', ''));
+                                } else {
+                                  window.history.pushState({}, '', act.url);
+                                  window.dispatchEvent(new PopStateEvent('popstate'));
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }
+                              }}
+                            >
+                              <span>{act.label}</span>
+                              <ArrowRight size={13} strokeWidth={2} />
+                            </button>
+                          );
+                        }
+
+                        return (
+                          <a
+                            key={aIdx}
+                            href={act.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`btn btn-sm ${
+                              act.primary ? 'btn-primary' : 'btn-secondary'
+                            }`}
+                          >
+                            <span>{act.label}</span>
+                            <ExternalLink size={13} strokeWidth={2} />
+                          </a>
+                        );
+                      })}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
